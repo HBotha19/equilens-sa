@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  /* Apple's native SF Pro stack; Plus Jakarta Sans stands in off Apple devices */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  :root {
+    /* iOS system palette */
+    --ios-grouped-background: #F2F2F7;
+    --ios-label: #000000;
+    --ios-secondary-label: #8E8E93;
+    --ios-blue: #007AFF;
+    --ios-green: #34C759;
+    --ios-red: #FF3B30;
+    --ios-orange: #FF9500;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--ios-grouped-background);
+    color: var(--ios-label);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Paints the phone's top safe area above the sticky header, so content never scrolls into it */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 30;
+    background: var(--ios-grouped-background);
+  }
+}
+
+/* iOS Inset Grouped surface used by every card */
+@utility ios-card {
+  @apply bg-white rounded-[20px] border-0 shadow-[0_1px_3px_rgba(0,0,0,0.04),0_4px_12px_rgba(0,0,0,0.03)];
+}
+
+/* Thin iOS-style scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C7C7CC;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8E8E93;
+}
+
+/* Audit report: print only the report, on white, in full colour */
+@media print {
+  #root {
+    display: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .audit-report-overlay {
+    position: static !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+  .audit-report-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    border-radius: 0 !important;
+  }
+  .audit-avoid-break {
+    break-inside: avoid;
+  }
+  .audit-page-break {
+    break-before: page;
+  }
+  .audit-print-color,
+  .audit-print-color * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @page {
+    margin: 14mm;
+  }
+}
